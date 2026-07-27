@@ -678,6 +678,214 @@
 
 			</div>
 
+			<!-- ====================================================== -->
+			<!-- Company Digital Signatures -->
+			<!-- ====================================================== -->
+
+			<div class="card shadow-sm border-0 mb-4">
+
+				<div class="card-header bg-light d-flex justify-content-between align-items-center">
+
+					<h5 class="mb-0">
+						<i class="fa fa-pencil-square-o text-success"></i>
+						Company Digital Signatures (Positioned Persons)
+					</h5>
+
+					<button type="button"
+						id="add_sig_row"
+						class="btn btn-success btn-sm">
+						<i class="fa fa-plus"></i> Add Signature
+					</button>
+
+				</div>
+
+				<div class="card-body p-0">
+
+					<div class="table-responsive">
+
+						<table class="table table-bordered table-hover mb-0">
+
+							<thead class="table-primary">
+
+								<tr>
+
+									<th width="20%">Person Name</th>
+
+									<th width="20%">Position / Designation</th>
+
+									<th width="25%">Digital Signature Image</th>
+
+									<th width="25%">Include In Documents</th>
+
+									<th width="10%" class="text-center">
+										Action
+									</th>
+
+								</tr>
+
+							</thead>
+
+							<tbody id="mysignature">
+
+								<!-- Existing Digital Signatures -->
+
+								<?php if (!empty($digital_signatures)) {
+									foreach ($digital_signatures as $sig) { ?>
+
+									<tr>
+
+										<td>
+
+											<input type="text"
+												class="form-control form-control-sm"
+												name="sig_person_name_old[]"
+												value="<?php echo htmlspecialchars($sig->person_name); ?>"
+												placeholder="Person Name (e.g. John Doe)"
+												required>
+
+										</td>
+
+										<td>
+
+											<input type="text"
+												class="form-control form-control-sm"
+												name="sig_designation_old[]"
+												value="<?php echo htmlspecialchars($sig->designation); ?>"
+												placeholder="Designation (e.g. Director, Manager)"
+												required>
+
+										</td>
+
+										<td>
+
+											<?php
+											$sig_binary = base64_decode(str_replace(" ", "+", $sig->signature_image));
+											if (!empty($sig_binary)) { ?>
+												<div class="mb-1">
+													<img src="data:image/png;base64,<?php echo base64_encode($sig_binary); ?>"
+														class="img-thumbnail"
+														style="height:60px; max-width:180px;">
+												</div>
+											<?php } ?>
+											<input type="file"
+												class="form-control form-control-sm"
+												name="sig_image_old[]"
+												accept="image/*">
+
+										</td>
+
+										<td>
+
+											<div class="form-check">
+												<input class="form-check-input" type="checkbox" name="sig_show_warranty_old[<?php echo $sig->sig_id; ?>]" value="1" id="warr_<?php echo $sig->sig_id; ?>" <?php echo ($sig->show_in_warranty == 1) ? 'checked' : ''; ?>>
+												<label class="form-check-label" for="warr_<?php echo $sig->sig_id; ?>">Warranty</label>
+											</div>
+
+											<div class="form-check">
+												<input class="form-check-input" type="checkbox" name="sig_show_quotation_old[<?php echo $sig->sig_id; ?>]" value="1" id="quot_<?php echo $sig->sig_id; ?>" <?php echo ($sig->show_in_quotation == 1) ? 'checked' : ''; ?>>
+												<label class="form-check-label" for="quot_<?php echo $sig->sig_id; ?>">Quotation</label>
+											</div>
+
+											<div class="form-check">
+												<input class="form-check-input" type="checkbox" name="sig_show_invoice_old[<?php echo $sig->sig_id; ?>]" value="1" id="inv_<?php echo $sig->sig_id; ?>" <?php echo ($sig->show_in_invoice == 1) ? 'checked' : ''; ?>>
+												<label class="form-check-label" for="inv_<?php echo $sig->sig_id; ?>">Invoice</label>
+											</div>
+
+										</td>
+
+										<td class="text-center">
+
+											<input type="hidden"
+												name="sig_id[]"
+												value="<?php echo $sig->sig_id; ?>">
+
+											<button
+												type="button"
+												class="btn btn-danger btn-sm"
+												onclick="confirmcancel_signature(<?php echo $sig->sig_id; ?>)">
+												<i class="fa fa-trash"></i>
+											</button>
+
+										</td>
+
+									</tr>
+
+								<?php } } ?>
+
+								<!-- New Row Template if none exists -->
+								<?php if (empty($digital_signatures)) { ?>
+
+								<tr id="new_sig_0">
+
+									<td>
+
+										<input type="text"
+											class="form-control form-control-sm"
+											name="sig_person_name[]"
+											placeholder="Person Name (e.g. John Doe)">
+
+									</td>
+
+									<td>
+
+										<input type="text"
+											class="form-control form-control-sm"
+											name="sig_designation[]"
+											placeholder="Position (e.g. Director, Manager)">
+
+									</td>
+
+									<td>
+
+										<input type="file"
+											class="form-control form-control-sm"
+											name="sig_image[]"
+											accept="image/*">
+
+									</td>
+
+									<td>
+
+										<div class="form-check">
+											<input class="form-check-input" type="checkbox" name="sig_show_warranty[0]" value="1" id="warr_new_0">
+											<label class="form-check-label" for="warr_new_0">Warranty</label>
+										</div>
+
+										<div class="form-check">
+											<input class="form-check-input" type="checkbox" name="sig_show_quotation[0]" value="1" id="quot_new_0">
+											<label class="form-check-label" for="quot_new_0">Quotation</label>
+										</div>
+
+										<div class="form-check">
+											<input class="form-check-input" type="checkbox" name="sig_show_invoice[0]" value="1" id="inv_new_0">
+											<label class="form-check-label" for="inv_new_0">Invoice</label>
+										</div>
+
+									</td>
+
+									<td class="text-center">
+
+										<button type="button"
+											class="btn btn-outline-danger btn-sm remove-signature">
+											<i class="fa fa-trash"></i>
+										</button>
+
+									</td>
+
+								</tr>
+
+								<?php } ?>
+
+							</tbody>
+
+						</table>
+
+					</div>
+
+				</div>
+
+			</div>
+
 			<div class="card shadow-sm border-0">
 
 				<div class="card-body text-end">
@@ -805,6 +1013,57 @@
 
 		});
 
+		/* ===========================
+		   DIGITAL SIGNATURE DETAILS
+		============================*/
+
+		let sigIndex = <?php echo !empty($digital_signatures) ? count($digital_signatures) : 1; ?>;
+
+		$("#add_sig_row").click(function(e) {
+			e.preventDefault();
+
+			let html = `
+        <tr id="new_sig_${sigIndex}">
+            <td>
+                <input type="text" name="sig_person_name[]" class="form-control form-control-sm" placeholder="Person Name (e.g. John Doe)" required>
+            </td>
+            <td>
+                <input type="text" name="sig_designation[]" class="form-control form-control-sm" placeholder="Position (e.g. Director, Manager)" required>
+            </td>
+            <td>
+                <input type="file" name="sig_image[]" class="form-control form-control-sm" accept="image/*" required>
+            </td>
+            <td>
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" name="sig_show_warranty[${sigIndex}]" value="1" id="warr_new_${sigIndex}">
+                    <label class="form-check-label" for="warr_new_${sigIndex}">Warranty</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" name="sig_show_quotation[${sigIndex}]" value="1" id="quot_new_${sigIndex}">
+                    <label class="form-check-label" for="quot_new_${sigIndex}">Quotation</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" name="sig_show_invoice[${sigIndex}]" value="1" id="inv_new_${sigIndex}">
+                    <label class="form-check-label" for="inv_new_${sigIndex}">Invoice</label>
+                </div>
+            </td>
+            <td class="text-center">
+                <button type="button" class="btn btn-danger btn-sm remove-signature">
+                    <i class="fa fa-trash"></i>
+                </button>
+            </td>
+        </tr>`;
+
+			$("#mysignature").append(html);
+			sigIndex++;
+		});
+
+		$(document).on("click", ".remove-signature", function() {
+			$(this).closest("tr").fadeOut(300, function() {
+				$(this).remove();
+			});
+		});
+
 	});
 
 
@@ -882,6 +1141,49 @@
 					} else {
 
 						alert("Cannot delete. Stamp already used.");
+
+					}
+
+				}
+
+			});
+
+		}
+
+	}
+
+
+	/*==========================================
+	 DELETE EXISTING DIGITAL SIGNATURE
+	===========================================*/
+
+	function confirmcancel_signature(id) {
+
+		if (confirm("Delete this digital signature?")) {
+
+			$.ajax({
+
+				url: "<?php echo base_url() ?>index.php/Ajax/delete_record",
+
+				type: "POST",
+
+				data: {
+					table_name: 'company_digital_signatures',
+					where_key: 'sig_id',
+					where_val: id
+				},
+
+				success: function(msg) {
+
+					if (msg == 1) {
+
+						alert("Digital signature deleted successfully.");
+
+						location.reload();
+
+					} else {
+
+						alert("Cannot delete digital signature.");
 
 					}
 

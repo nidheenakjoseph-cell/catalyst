@@ -1,5 +1,13 @@
 <?php $this->load->helper('stock_helper.php');?>
-<div class="card-body">
+<?php $this->load->view('sales/partials/sales_form_styles'); ?>
+<div class="card shadow-sm border-0">
+	<div class="card-header bg-light">
+		<h5 class="mb-0">
+			<i class="fa fa-truck text-primary me-2"></i>
+			New Delivery Order (DC)
+		</h5>
+	</div>
+	<div class="card-body">
 	<form  id="main1" method="post" action="<?php echo base_url().'index.php/'; ?>Sales/add_delivery_challan" autocomplete="off" enctype="multipart/form-data">
 		<div class="form-group row">
 	  		<label class="col-xs-12 col-sm-2 col-md-3 col-lg-3 col-form-label">Select Tax Invoice <span style="color: red;"> * </span></label>

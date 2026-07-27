@@ -6,8 +6,10 @@
 }
 
 .enquiry-header{
-    background:#4FC3F7 !important;
+    background:linear-gradient(90deg,#0d6efd,#4FC3F7);
     color:#fff;
+    padding:14px 20px;
+    border-radius:12px 12px 0 0;
 }
 
 .card-header h4{
@@ -19,57 +21,61 @@
     margin-bottom:0;
 }
 
-.table thead{
+.table thead th{
     background:#0d6efd;
     color:#fff;
-}
-
-.table thead th{
     border:none;
-    font-size:14px;
+    font-size:12px;
     font-weight:600;
-    white-space:nowrap;
+    text-transform:uppercase;
+    letter-spacing:.5px;
 }
 
 .table tbody td{
     vertical-align:middle;
+    padding:14px 12px;
     font-size:14px;
 }
 
 .table-hover tbody tr:hover{
-    background:#f5faff;
-}
-
-.action-btn{
-    width:34px;
-    height:34px;
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    border-radius:8px;
-    margin-right:5px;
+    background:#eaf4ff;
     transition:.2s;
 }
 
+.table tbody tr:nth-child(even){
+    background:#fafafa;
+}
+
+.action-btn{
+    width:36px;
+    height:36px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:10px;
+    margin-right:5px;
+    transition:.25s;
+}
+
 .action-btn.edit{
-    background:#0d6efd;
-    color:#fff;
+    background:#0d6efd15;
+    color:#0d6efd;
 }
 
 .action-btn.delete{
-    background:#dc3545;
-    color:#fff;
+    background:#dc354515;
+    color:#dc3545;
 }
 
 .action-btn:hover{
-    transform:translateY(-2px);
-    color:#fff;
+    transform:scale(1.08);
     text-decoration:none;
 }
 
 .badge-type{
-    font-size:11px;
-    padding:5px 8px;
+    font-size:12px;
+    font-weight:500;
+    padding:6px 12px;
     border-radius:20px;
 }
 </style>
@@ -77,18 +83,24 @@
 
 <div class="card shadow-sm border-0">
 
-    <div class="card-header enquiry-header">
-        <h4>
-            <i class="fa fa-list"></i>
-            Sales Enquiry List
-        </h4>
-    </div>
+    <div class="card-header enquiry-header d-flex justify-content-between align-items-center">
+
+    <h4 class="mb-0">
+        <i class="fa fa-list me-2"></i>
+        Sales Enquiry List
+    </h4>
+
+    <span class="badge bg-light text-primary">
+        <?php echo count($records); ?> Enquiries
+    </span>
+
+</div>
 
     <div class="card-body">
 
         <div class="table-responsive">
 
-            <table id="datatable" class="table table-bordered table-hover align-middle">
+           <table id="datatable" class="table table-bordered table-hover table-striped align-middle">
 
                 <thead>
                     <tr>
@@ -166,9 +178,7 @@
 
                     <td>
 
-                        <a target="_blank"
-
-                           class="text-decoration-none"
+                        <a target="_blank" class="fw-semibold text-primary text-decoration-none"
 
                            href="<?php echo base_url().'index.php/Users/edit_customer/'.$row->cust_id;?>">
 
@@ -180,7 +190,11 @@
 
                     <td>
 
-                        <?php echo $row->client_ref ?: '-';?>
+                       <?php
+                        echo !empty($row->client_ref)
+                            ? htmlspecialchars($row->client_ref)
+                            : "<span class='text-muted'>N/A</span>";
+                        ?>
 
                     </td>
 

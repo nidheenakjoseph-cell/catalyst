@@ -1,3 +1,4 @@
+<?php $this->load->view('sales/partials/sales_form_styles'); ?>
 <style type="text/css">
 
 .select2Width {
@@ -9,7 +10,14 @@
 }
 </style>
 
-<div class="card-body">
+<div class="card shadow-sm border-0">
+	<div class="card-header bg-light">
+		<h5 class="mb-0">
+			<i class="fa fa-certificate text-primary me-2"></i>
+			Material Test Certificate
+		</h5>
+	</div>
+	<div class="card-body">
 	<form onsubmit="return check_selected_age();" id="main" method="post" action="<?php echo base_url().'index.php/'; ?>Sales/add_new_certificate" autocomplete="off" enctype="multipart/form-data">
 		<h5>MATERIAL TEST CERTIFICATE</h5>
 		<div class="form-group row">

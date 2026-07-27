@@ -12,7 +12,6 @@ foreach($comapny_records as $row) {
 	$company_TRN= $row->company_TRN;
 }
 
-$mis_cnt=0;
 foreach($records1 as $row) {
 	$invoice_type=$row->inv_type;
 	$project_name=$row->project_name;
@@ -29,9 +28,15 @@ foreach($records1 as $row) {
 	$sub_total=$row->sub_total;
 	$vat_percent=$row->vat_percent;
 	$vat_amt=$row->vat_amt;
-	$discount_percent=00;
-	$discount=00; 
+	$discount_percent=$row->discount_percent;
+	$discount=$row->discount_amt;
 	$grand_total=$row->grand_total;
+	$other1=$row->other1;
+	$other1_amt=$row->other1_amt;
+	$other2=$row->other2;
+	$other2_amt=$row->other2_amt;
+	$other3=$row->other3;
+	$other3_amt=$row->other3_amt;
 	$payment_term1=$row->payment_term;
 	$billing_addr=$row->billing_addr;
 	$billing_city=$row->billing_city;
@@ -55,330 +60,433 @@ foreach($records1 as $row) {
 	$hs_code=$row->hs_code;	
 	$stamp_image = $row->stamp_image;
 }
-$revtext = ($revision > 0) ? 'Rev -'.$revision : "";
-$print_header = base_url().'public/logo/Header.jpg';
+$revtext = ($revision > 0) ? ' Rev-' . $revision : '';
+$signatory = ($lhead == 1) ? 'For Catalyst Technical Services L.L.C' : 'For Catalyst A/C Units Fix Cont.';
 ?>
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 	<meta charset="UTF-8">
 	<title>TAX INVOICE - <?php echo $quotation_code; ?></title>
 	<style>
-		/* Base Typography & Defaults */
+		@page {
+			size: A4;
+			margin: 8mm 10mm;
+		}
+		* { box-sizing: border-box; }
 		body {
-			font-family: 'Arial', sans-serif;
-			font-size: 13px;
-			color: #333;
-			line-height: 1.4;
+			font-family: Arial, Helvetica, sans-serif;
+			font-size: 12px;
+			color: #222;
+			line-height: 1.35;
 			margin: 0;
 			padding: 0;
+			background: #fff;
 		}
-		.invoice-container {
-			max-width: 800px;
+		.invoice-wrap {
+			width: 100%;
+			max-width: 210mm;
 			margin: 0 auto;
-			padding: 20px;
+			padding: 0;
 		}
-		
-		/* Layout Structural Elements */
+		.doc-header img,
+		.doc-footer img {
+			width: 100%;
+			height: auto;
+			display: block;
+		}
+		.doc-header {
+			margin-bottom: 6px;
+		}
+		.doc-footer {
+			margin-top: 16px;
+		}
 		.invoice-title {
 			text-align: center;
-			font-size: 24px;
+			font-size: 18px;
 			font-weight: bold;
-			letter-spacing: 1px;
-			margin: 20px 0;
+			letter-spacing: 0.5px;
+			margin: 8px 0 12px;
 			text-transform: uppercase;
 		}
-		.meta-table-container {
-			display: table;
-			width: 99%;
-			margin-bottom: 25px;
+		.meta-table {
+			width: 100%;
 			border-collapse: collapse;
+			margin-bottom: 10px;
+			table-layout: fixed;
 		}
-		.meta-block {
-			display: table-cell;
+		.meta-table > tbody > tr > td {
 			width: 50%;
-			border: 1px solid #bbb;
-			padding: 12px;
 			vertical-align: top;
+			border: 1px solid #999;
+			padding: 8px 10px;
 		}
-		.meta-block table {
+		.meta-table > tbody > tr > td + td {
+			border-left: none;
+		}
+		.field-table {
 			width: 100%;
 			border-collapse: collapse;
 		}
-		.meta-block td {
-			padding: 4px 2px;
+		.field-table td {
+			padding: 2px 0;
 			vertical-align: top;
+			font-size: 12px;
 		}
-
-		/* Items Table Structuring */
+		.field-table .lbl {
+			width: 88px;
+			font-weight: bold;
+			white-space: nowrap;
+		}
+		.field-table .sep {
+			width: 10px;
+			text-align: center;
+		}
+		.field-table .val {
+			word-wrap: break-word;
+		}
+		.attention-line {
+			margin: 0 0 8px;
+			font-size: 12px;
+			padding: 0 2px;
+		}
 		.items-table {
-			width: 99%;
+			width: 100%;
 			border-collapse: collapse;
-			margin-top: 15px;
+			margin-bottom: 0;
 		}
 		.items-table th {
-			background-color: #f5f5f5;
+			background: #f0f0f0;
 			font-weight: bold;
-			font-size: 12px;
+			font-size: 11px;
 			text-transform: uppercase;
 			border: 1px solid #999;
-			padding: 8px 5px;
+			padding: 6px 4px;
 			text-align: center;
 		}
 		.items-table td {
 			border: 1px solid #999;
-			padding: 8px 6px;
+			padding: 5px 6px;
+			font-size: 12px;
+			vertical-align: top;
 		}
-		
-		/* Financial Breakdown Area */
+		.items-table .num { text-align: right; white-space: nowrap; }
+		.items-table .ctr { text-align: center; }
+		.summary-row td {
+			vertical-align: top;
+			padding: 8px;
+		}
+		.bank-details-box {
+			font-size: 11px;
+			line-height: 1.45;
+		}
+		.bank-details-box td {
+			padding: 1px 0;
+			vertical-align: top;
+		}
+		.bank-details-box .bank-lbl {
+			width: 78px;
+			font-weight: bold;
+			white-space: nowrap;
+		}
+		.words-block {
+			margin-bottom: 8px;
+		}
+		.words-block b { display: block; margin-bottom: 2px; }
 		.financial-summary-table {
 			width: 100%;
 			border-collapse: collapse;
 		}
 		.financial-summary-table td {
-			border: none;
-			padding: 3px 0;
-		}
-		.bank-details-box {
+			padding: 5px 6px;
+			border-bottom: 1px solid #ccc;
 			font-size: 11px;
-			line-height: 1.4;
 		}
-		.bank-details-box td {
-			padding: 2px 4px;
+		.financial-summary-table .lbl-col {
+			text-align: right;
+			width: 58%;
 		}
-
-		/* Signature block layout */
-		.signature-container {
+		.financial-summary-table .amt-col {
+			text-align: right;
+			font-weight: 600;
+			white-space: nowrap;
+		}
+		.financial-summary-table .grand-row td {
+			background: #f5f5f5;
+			font-size: 12px;
+			font-weight: bold;
+			border-bottom: 1px solid #999;
+			padding: 7px 6px;
+		}
+		.signature-block {
 			width: 100%;
-			margin-top: 40px;
+			margin-top: 18px;
 			page-break-inside: avoid;
 		}
-
-		/* Print Layout Engine */
+		.signature-block td {
+			vertical-align: bottom;
+			padding: 0;
+		}
+		.sign-box {
+			width: 220px;
+			margin-left: auto;
+			text-align: center;
+			font-size: 12px;
+		}
+		.sign-box .company-name {
+			margin: 0 0 28px;
+			font-weight: bold;
+		}
+		.sign-box .sign-line {
+			border-top: 1px dashed #666;
+			padding-top: 4px;
+			font-size: 10px;
+			color: #555;
+		}
 		@media print {
 			body {
 				-webkit-print-color-adjust: exact;
 				print-color-adjust: exact;
 			}
-			header {
-				position: fixed;
-				top: 0;
-				left: 0;
-				right: 0;
-				height: 120px;
+			.invoice-wrap {
+				max-width: none;
 			}
-			footer {
-				position: fixed;
-				bottom: 0;
-				left: 0;
-				right: 0;
-				height: 60px;
-			}
-			main {
-				margin-top: 130px;
-				margin-bottom: 70px;
-			}
-			.invoice-container {
-				max-width: 100%;
-				padding: 0;
+			.items-table th {
+				background: #f0f0f0 !important;
 			}
 			.page-break-avoid {
 				page-break-inside: avoid;
+			}
+		}
+		@media screen {
+			body {
+				padding: 12px;
+				background: #e9ecef;
+			}
+			.invoice-wrap {
+				background: #fff;
+				padding: 16px;
+				box-shadow: 0 1px 4px rgba(0,0,0,.12);
 			}
 		}
 	</style>
 </head>
 <body>
 
-<div class="invoice-container">
-	<header>
-		<table width="100%" cellspacing="0" cellpadding="0" border="0">
-			<tr>
-				<td>
-					<?php if($lhead == 1){ ?>
-						<img src="<?php echo base_url(); ?>public/logo/Header2.jpg" alt="Header Image" style="width:100%; display:block;">
-					<?php } else { ?>
-						<img src="<?php echo base_url(); ?>public/logo/Header.jpg" alt="Header Image" style="width:100%; display:block;">
-					<?php } ?>
-				</td>
-			</tr>
-		</table>
-	</header>
+<div class="invoice-wrap">
+	<div class="doc-header">
+		<?php if($lhead == 1){ ?>
+			<img src="<?php echo base_url(); ?>public/logo/Header2.jpg" alt="Header">
+		<?php } else { ?>
+			<img src="<?php echo base_url(); ?>public/logo/Header.jpg" alt="Header">
+		<?php } ?>
+	</div>
 
-	<main>
-		<div class="invoice-title">Tax Invoice</div>
+	<div class="invoice-title">Tax Invoice<?php echo $revtext; ?></div>
 
-		<div class="meta-table-container">
-			<div class="meta-block" style="border-right: none;">
-				<table>
+	<table class="meta-table">
+		<tr>
+			<td>
+				<table class="field-table">
 					<tr>
-						<td width="25%"><b>Consignee</b></td>
-						<td width="3%">:</td>
-						<td><b><?php echo $customer_name; ?></b></td>
+						<td class="lbl">Consignee</td>
+						<td class="sep">:</td>
+						<td class="val"><b><?php echo htmlspecialchars($customer_name); ?></b></td>
 					</tr>
 					<tr>
-						<td></td>
-						<td></td>
-						<td style="color:#555; font-size:12px;">
-							<?php echo $billing_addr; ?><br>
-							<?php echo $billing_city.' '.$billing_pincode.', '.$billing_country; ?>
+						<td class="lbl">Address</td>
+						<td class="sep">:</td>
+						<td class="val">
+							<?php echo htmlspecialchars($billing_addr); ?><br>
+							<?php echo htmlspecialchars(trim($billing_city.' '.$billing_pincode)); ?><?php if($billing_country) echo ', '.htmlspecialchars($billing_country); ?>
 						</td>
 					</tr>
 					<tr>
-						<td><b>TEL</b></td>
-						<td>:</td>
-						<td><?php echo $cp_mobile; ?></td>
+						<td class="lbl">Tel</td>
+						<td class="sep">:</td>
+						<td class="val"><?php echo htmlspecialchars($cp_mobile); ?></td>
 					</tr>
 					<?php if(!empty($cp_email)){ ?>
 					<tr>
-						<td><b>Email</b></td>
-						<td>:</td>
-						<td><?php echo $cp_email; ?></td>
+						<td class="lbl">Email</td>
+						<td class="sep">:</td>
+						<td class="val"><?php echo htmlspecialchars($cp_email); ?></td>
 					</tr>
 					<?php } ?>
 					<tr>
-						<td><b>TRN</b></td>
-						<td>:</td>
-						<td><b><?php echo $trn_no; ?></b></td>
+						<td class="lbl">TRN</td>
+						<td class="sep">:</td>
+						<td class="val"><b><?php echo htmlspecialchars($trn_no); ?></b></td>
 					</tr>
 				</table>
-			</div>
-
-			<div class="meta-block">
-				<table>
+			</td>
+			<td>
+				<table class="field-table">
 					<tr>
-						<td width="40%"><b>Voucher No</b></td>
-						<td width="5%">:</td>
-						<td><b><?php echo $quotation_code; ?></b></td>
+						<td class="lbl">Voucher No</td>
+						<td class="sep">:</td>
+						<td class="val"><b><?php echo htmlspecialchars($quotation_code); ?></b></td>
 					</tr>
 					<tr>
-						<td><b>Date</b></td>
-						<td>:</td>
-						<td><?php echo $quotation_date; ?></td>
+						<td class="lbl">Date</td>
+						<td class="sep">:</td>
+						<td class="val"><?php echo $quotation_date; ?></td>
 					</tr>
 					<tr>
-						<td><b>PO Number</b></td>
-						<td>:</td>
-						<td><?php echo $po_number; ?></td>
+						<td class="lbl">PO Number</td>
+						<td class="sep">:</td>
+						<td class="val"><?php echo htmlspecialchars($po_number); ?></td>
 					</tr>
 					<tr>
-						<td><b>Payment Term</b></td>
-						<td>:</td>
-						<td><?php echo $payment_term1; ?></td>
+						<td class="lbl">Payment Term</td>
+						<td class="sep">:</td>
+						<td class="val"><?php echo htmlspecialchars($payment_term1); ?></td>
 					</tr>
 					<tr>
-						<td><b>Job No</b></td>
-						<td>:</td>
-						<td><?php echo $hs_code; ?></td>
+						<td class="lbl">Job No</td>
+						<td class="sep">:</td>
+						<td class="val"><?php echo htmlspecialchars($hs_code); ?></td>
 					</tr>
 				</table>
-			</div>
-		</div>
+			</td>
+		</tr>
+	</table>
 
-		<div style="margin-bottom: 20px; font-size:14px; padding-left: 5px;">
-			<b>Kind Attention:</b> <?php echo $cp_name; ?>
-		</div>
+	<p class="attention-line"><b>Kind Attention:</b> <?php echo htmlspecialchars($cp_name); ?></p>
 
-		<table class="items-table">
-			<thead>
-				<tr>
-					<th width="6%">SL.NO</th>
-					<th width="44%">DESCRIPTION</th>
-					<th width="8%">QTY</th>
-					<th width="12%">UNIT PRICE</th>
-					<th width="8%">PER</th>
-					<th width="10%">DISC(%)</th>
-					<th width="12%">TOTAL PRICE</th>
-				</tr>
-			</thead>
-			<tbody>
-				<?php $i=1; foreach($records2 as $r) { ?>
-				<tr>
-					<td align="center"><?php echo $i; ?></td>
-					<td><?php echo $r->item_desc; ?></td>
-					<td align="center"><?php echo $r->quantity; ?></td>
-					<td align="right" style="padding-right:8px;"><?php echo number_format((float)$r->price, 2, '.', ''); ?></td>
-					<td align="center"><?php echo $r->unit; ?></td>
-					<td align="center"><?php echo $r->dis_per; ?></td>
-					<td align="right" style="padding-right:8px;"><?php echo number_format((float)$r->total, 2, '.', ''); ?></td>
-				</tr>
-				<?php $i++; } ?>
-				
-				<tr class="page-break-avoid">
-					<td colspan="5" valign="top" style="padding: 10px;">
-						<table class="bank-details-box" width="100%">
-							<tr><td colspan="2"><b>Amount Chargeable (in words):</b></td></tr>
-							<tr><td colspan="2" style="padding-bottom: 8px; text-transform: capitalize; color:#444;"><?php if($grand_total>0) echo $currabrev.' '.convert_number_to_words($grand_total);?></td></tr>
-							
-							<tr><td colspan="2"><b>VAT Amount (in words):</b></td></tr>
-							<tr><td colspan="2" style="padding-bottom: 12px; text-transform: capitalize; color:#444;"><?php if($vat_amt>0) echo $currabrev.' '.convert_number_to_words($vat_amt);?></td></tr>
-							
-							<?php if($lhead==1){ ?>
-								<tr><td width="22%"><b>Bank Name:</b></td><td>ABU DHABI COMMERCIAL BANK</td></tr>
-								<tr><td><b>Branch:</b></td><td>301/SHARJAH</td></tr>
-								<tr><td><b>Account No:</b></td><td>12580692920001</td></tr>
-								<tr><td><b>IBAN No:</b></td><td>AE 330030012580692920001</td></tr>
-							<?php } else{ ?>
-								<tr><td width="22%"><b>Bank Name:</b></td><td>RAK BANK</td></tr>
-								<tr><td><b>Branch:</b></td><td><?php echo $company_bank_branch; ?></td></tr>
-								<tr><td><b>Account No:</b></td><td>0242010243001</td></tr>
-								<tr><td><b>IBAN No:</b></td><td>AE 450400000242010243001</td></tr>
-							<?php }?>
-						</table>
-					</td>
-					
-					<td colspan="2" valign="top" style="padding:0;">
-						<table class="financial-summary-table" width="100%">
-							<tr style="border-bottom: 1px solid #999;">
-								<td align="right" style="padding: 8px 5px; font-size:11px;"><b>TOTAL (AED):</b></td>
-								<td align="right" width="45%" style="padding: 8px; font-weight: bold;"><?php echo number_format((float)$sub_total, 2, '.', ''); ?></td>
-							</tr>
-							<?php if($discount > 0) { ?>
-							<tr style="border-bottom: 1px solid #999;">
-								<td align="right" style="padding: 6px 5px; font-size:11px;">Discount (AED):</td>
-								<td align="right" style="padding:6px 8px;"><?php echo number_format((float)$discount, 2, '.', ''); ?></td>
-							</tr>
-							<tr style="border-bottom: 1px solid #999;">
-								<td align="right" style="padding: 6px 5px; font-size:11px;">Before VAT (AED):</td>
-								<td align="right" style="padding:6px 8px;"><?php echo number_format((float)($sub_total - $discount), 2, '.', ''); ?></td>
-							</tr>
-							<?php } ?>
-							<tr style="border-bottom: 1px solid #999;">
-								<td align="right" style="padding: 6px 5px; font-size:11px;"><b>VAT <?php echo intval($vat_percent); ?>%:</b></td>
-								<td align="right" style="padding:6px 8px;"><?php echo number_format((float)$vat_amt, 2, '.', ''); ?></td>
-							</tr>
-							<tr style="background-color: #f9f9f9;">
-								<td align="right" style="padding: 10px 5px; font-size:12px; color:#000;"><b>GRAND TOTAL:</b></td>
-								<td align="right" style="padding:10px 8px; font-size:14px; font-weight: bold; color:#000;"><?php echo $currabrev.' '.number_format((float)$grand_total, 2, '.', ''); ?></td>
-							</tr>
-						</table>
-					</td>
-				</tr>
-			</tbody>
-		</table>
-
-		<table class="signature-container" border="0">
+	<table class="items-table">
+		<thead>
 			<tr>
-				<td width="55%"></td>
-				<td align="center" style="font-size: 13px;">
-					<p style="margin: 0 0 50px 0;"><b>For Catalyst A/C Units Fix Cont.</b></p>
-					<div style="border-top: 1px dashed #666; width: 180px; margin: 0 auto;"></div>
-					<p style="margin: 5px 0 0 0; font-size: 11px; color: #555;">Authorized Signatory</p>
+				<th style="width:5%;">Sl</th>
+				<th style="width:38%;">Description</th>
+				<th style="width:7%;">Qty</th>
+				<th style="width:12%;">Unit Price</th>
+				<th style="width:7%;">Per</th>
+				<th style="width:8%;">Disc(%)</th>
+				<th style="width:13%;">Total</th>
+			</tr>
+		</thead>
+		<tbody>
+			<?php $i=1; foreach($records2 as $r) { ?>
+			<tr>
+				<td class="ctr"><?php echo $i; ?></td>
+				<td><?php echo htmlspecialchars($r->item_desc); ?></td>
+				<td class="ctr"><?php echo $r->quantity; ?></td>
+				<td class="num"><?php echo number_format((float)$r->price, 2, '.', ''); ?></td>
+				<td class="ctr"><?php echo htmlspecialchars($r->unit); ?></td>
+				<td class="ctr"><?php echo $r->dis_per; ?></td>
+				<td class="num"><?php echo number_format((float)$r->total, 2, '.', ''); ?></td>
+			</tr>
+			<?php $i++; } ?>
+
+			<tr class="page-break-avoid summary-row">
+				<td colspan="5">
+					<div class="words-block">
+						<b>Amount Chargeable (in words)</b>
+						<?php if($grand_total>0) echo htmlspecialchars($currabrev.' '.convert_number_to_words($grand_total)); ?>
+					</div>
+					<div class="words-block">
+						<b>VAT Amount (in words)</b>
+						<?php if($vat_amt>0) echo htmlspecialchars($currabrev.' '.convert_number_to_words($vat_amt)); ?>
+					</div>
+					<table class="bank-details-box" width="100%">
+						<?php if($lhead==1){ ?>
+						<tr><td class="bank-lbl">Bank Name</td><td>: ABU DHABI COMMERCIAL BANK</td></tr>
+						<tr><td class="bank-lbl">Branch</td><td>: 301/SHARJAH</td></tr>
+						<tr><td class="bank-lbl">Account No</td><td>: 12580692920001</td></tr>
+						<tr><td class="bank-lbl">IBAN No</td><td>: AE 330030012580692920001</td></tr>
+						<?php } else { ?>
+						<tr><td class="bank-lbl">Bank Name</td><td>: RAK BANK</td></tr>
+						<tr><td class="bank-lbl">Branch</td><td>: <?php echo htmlspecialchars($company_bank_branch); ?></td></tr>
+						<tr><td class="bank-lbl">Account No</td><td>: 0242010243001</td></tr>
+						<tr><td class="bank-lbl">IBAN No</td><td>: AE 450400000242010243001</td></tr>
+						<?php } ?>
+					</table>
+				</td>
+				<td colspan="2" style="padding:0;">
+					<table class="financial-summary-table">
+						<tr>
+							<td class="lbl-col"><b>Sub Total (<?php echo htmlspecialchars($currabrev ?: 'AED'); ?>)</b></td>
+							<td class="amt-col"><?php echo number_format((float)$sub_total, 2, '.', ''); ?></td>
+						</tr>
+						<?php if($discount > 0) { ?>
+						<tr>
+							<td class="lbl-col">Discount</td>
+							<td class="amt-col"><?php echo number_format((float)$discount, 2, '.', ''); ?></td>
+						</tr>
+						<tr>
+							<td class="lbl-col">Before VAT</td>
+							<td class="amt-col"><?php echo number_format((float)($sub_total - $discount), 2, '.', ''); ?></td>
+						</tr>
+						<?php } ?>
+						<tr>
+							<td class="lbl-col"><b>VAT <?php echo intval($vat_percent); ?>%</b></td>
+							<td class="amt-col"><?php echo number_format((float)$vat_amt, 2, '.', ''); ?></td>
+						</tr>
+						<?php if($other1_amt > 0) { ?>
+						<tr>
+							<td class="lbl-col"><?php echo htmlspecialchars($other1); ?></td>
+							<td class="amt-col"><?php echo number_format((float)$other1_amt, 2, '.', ''); ?></td>
+						</tr>
+						<?php } ?>
+						<?php if($other2_amt > 0) { ?>
+						<tr>
+							<td class="lbl-col"><?php echo htmlspecialchars($other2); ?></td>
+							<td class="amt-col"><?php echo number_format((float)$other2_amt, 2, '.', ''); ?></td>
+						</tr>
+						<?php } ?>
+						<?php if($other3_amt > 0) { ?>
+						<tr>
+							<td class="lbl-col"><?php echo htmlspecialchars($other3); ?></td>
+							<td class="amt-col"><?php echo number_format((float)$other3_amt, 2, '.', ''); ?></td>
+						</tr>
+						<?php } ?>
+						<tr class="grand-row">
+							<td class="lbl-col">GRAND TOTAL</td>
+							<td class="amt-col"><?php echo htmlspecialchars($currabrev ?: 'AED').' '.number_format((float)$grand_total, 2, '.', ''); ?></td>
+						</tr>
+					</table>
 				</td>
 			</tr>
-		</table>
-	</main>
+		</tbody>
+	</table>
 
-	<footer>
-		<table width="100%" cellspacing="0" cellpadding="0" border="0">
-			<tr>
-				<td align="center">
-					<img src="<?php echo base_url().'public/logo/Footer.jpg'?>" alt="Footer Image" style="width:100%; display:block;">
-				</td>
-			</tr>
-		</table>
-	</footer>
+	<?php
+	$inv_sigs = function_exists('get_digital_signatures') ? get_digital_signatures('invoice') : array();
+	?>
+	<table class="signature-block" border="0" cellpadding="0" cellspacing="0">
+		<tr>
+			<td width="40%">&nbsp;</td>
+			<td align="right">
+				<?php if (!empty($inv_sigs)) { ?>
+					<div style="display: flex; justify-content: flex-end; gap: 30px; margin-top: 10px;">
+						<?php foreach ($inv_sigs as $sig) {
+							$sig_binary = base64_decode(str_replace(" ", "+", $sig->signature_image));
+						?>
+							<div class="sign-box" style="margin-left: 15px; display: inline-block;">
+								<?php if (!empty($sig_binary)) { ?>
+									<div style="margin-bottom: 5px;">
+										<img src="data:image/png;base64,<?php echo base64_encode($sig_binary); ?>" style="max-height: 60px; max-width: 150px; object-fit: contain;">
+									</div>
+								<?php } ?>
+								<p class="company-name" style="margin: 0; font-size: 11px; font-weight: bold;"><?php echo htmlspecialchars($sig->person_name); ?></p>
+								<div class="sign-line" style="font-size: 10px; color: #555;"><?php echo htmlspecialchars($sig->designation); ?></div>
+							</div>
+						<?php } ?>
+					</div>
+				<?php } else { ?>
+					<div class="sign-box">
+						<p class="company-name"><?php echo $signatory; ?></p>
+						<div class="sign-line">Authorized Signatory</div>
+					</div>
+				<?php } ?>
+			</td>
+		</tr>
+	</table>
+
+	<div class="doc-footer">
+		<img src="<?php echo base_url().'public/logo/Footer.jpg'; ?>" alt="Footer">
+	</div>
 </div>
 
 </body>

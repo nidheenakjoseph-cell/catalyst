@@ -86,11 +86,11 @@ $print_header = base_url().'public/logo/Header.jpg';
         }
         .doc-title {
             text-align: center;
-            font-size: 26px;
+            font-size: 20px;
             font-weight: bold;
             text-transform: uppercase;
             letter-spacing: 1px;
-            margin: 15px 0 25px 0;
+            margin: 8px 0 12px 0;
             color: #111;
         }
         .meta-table {
@@ -114,9 +114,9 @@ $print_header = base_url().'public/logo/Header.jpg';
             vertical-align: top;
         }
         .attention-block {
-            font-size: 15px;
-            margin: 20px 0;
-            padding-left: 10px;
+            font-size: 13px;
+            margin: 8px 0 10px;
+            padding-left: 2px;
         }
         .items-table {
             width: 100%;
@@ -145,7 +145,7 @@ $print_header = base_url().'public/logo/Header.jpg';
         .sign-table {
             width: 100%;
             border-collapse: collapse;
-            margin-top: 50px;
+            margin-top: 24px;
             page-break-inside: avoid;
         }
         .sign-table td {
@@ -164,11 +164,7 @@ $print_header = base_url().'public/logo/Header.jpg';
 
         @media print {
             body { margin: 0; padding: 0; }
-            header { position: fixed; top: 0; left: 0; right: 0; }
-            footer { position: fixed; bottom: 0; left: 0; right: 0; }
-            main { margin-top: 140px; margin-bottom: 120px; }
-            .pagenum:before { content: counter(page); }
-            .items-table th { background-color: #f2f2f2 !important; -webkit-print-color-adjust: exact; }
+            .items-table th { background-color: #f2f2f2 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
         }
     </style>
 </head>
@@ -292,7 +288,7 @@ $print_header = base_url().'public/logo/Header.jpg';
                             } ?>
                         </td>
                     </tr>
-                    <tr style="height: 45px;">
+                    <tr style="height: 28px;">
                         <td class="text-left" style="vertical-align: bottom; color: #555;"><?php echo $customer_name; ?></td>
                         <td></td>
                     </tr>

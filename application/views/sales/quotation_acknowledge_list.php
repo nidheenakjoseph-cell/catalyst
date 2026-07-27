@@ -1,3 +1,4 @@
+<?php $this->load->view('sales/partials/sales_form_styles'); ?>
 <style>
  .bright{
  border-right:1px solid black;
@@ -6,10 +7,17 @@
  border-top:1px solid black;
  }
 </style>
-<div class="card-body">
-	<form onsubmit="return check_stock_allocation();" id="main" method="post" action="<?php echo base_url().'index.php/'; ?>Sales/add_order_ack" autocomplete="off" enctype="multipart/form-data">
-		<div class="form-group row">
-	  		<label class="col-xs-12 col-sm-2 col-md-3 col-lg-3 col-form-label">Select Project Enquiry <span style="color: red;"> * </span></label>
+<div class="card shadow-sm border-0">
+	<div class="card-header bg-light">
+		<h5 class="mb-0">
+			<i class="fa fa-handshake-o text-primary me-2"></i>
+			Order Acknowledgement Details
+		</h5>
+	</div>
+	<div class="card-body">
+		<form onsubmit="return check_stock_allocation();" id="main" method="post" action="<?php echo base_url().'index.php/'; ?>Sales/add_order_ack" autocomplete="off" enctype="multipart/form-data">
+			<div class="form-group row mb-3">
+				<label class="col-xs-12 col-sm-2 col-md-3 col-lg-3 col-form-label">Select Project Enquiry <span style="color: red;"> * </span></label>
 	  		<div class="col-xs-12 col-sm-9 col-md-4 col-lg-4" role='group'>
 				<select tabindex="3" class="form-select form-control-sm select2" id="enq_id" name="enq_id" required onchange="get_enquiry_info()" >
 				<option value="">Select</option>

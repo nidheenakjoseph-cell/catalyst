@@ -1,4 +1,12 @@
-<div class="card-body">
+<?php $this->load->view('sales/partials/sales_form_styles'); ?>
+<div class="card shadow-sm border-0">
+	<div class="card-header bg-light">
+		<h5 class="mb-0">
+			<i class="fa fa-id-card text-primary me-2"></i>
+			Edit Job Card
+		</h5>
+	</div>
+	<div class="card-body">
 <form id="main" method="post" action="<?php echo base_url().'index.php/'; ?>Sales/update_jobcard_data" id="addform" autocomplete="off" enctype="multipart/form-data" >
 <?php  
 foreach($records1 as $row) :?>

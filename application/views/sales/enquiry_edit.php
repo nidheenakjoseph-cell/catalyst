@@ -75,14 +75,12 @@
 		height: 36px !important;
 	}
 </style>
-<div class="card shadow-sm border-0">
-
-	<div class="card-header enquiry-header text-white">
-		<h4 class="mb-0">
-			<i class="fa fa-edit"></i>
-			Edit Sales Enquiry
-		</h4>
-	</div>
+<div class="card-header bg-light">
+    <h5 class="mb-0">
+        <i class="fa fa-edit text-primary"></i>
+        Edit Sales Enquiry
+    </h5>
+</div>
 
 	<div class="card-body">
 

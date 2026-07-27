@@ -19,7 +19,7 @@
 <div class="dt-responsive table-responsive">
 	<h6><u>PPM Reminders</u></h6>
 
-	<form method="post" action="<?php echo base_url('index.php/amc/reminders'); ?>">
+	<form method="post" action="<?php echo base_url('index.php/AMC/reminders'); ?>">
 
 <div class="row mb-3">
     <label class="col-sm-2 col-form-label">Upcoming Reminder Period</label>
@@ -81,7 +81,7 @@
 		<label class="col-sm-2 col-form-label">Upcoming Reminder Period</label>
 
 		<div class="col-sm-3">
-			<form method="post" action="<?php echo base_url('index.php/amc/reminders'); ?>">
+			<form method="post" action="<?php echo base_url('index.php/AMC/reminders'); ?>">
 			<select name="reminder" id="reminder2" onchange="this.form.submit()" class="form-control select2">
 				<option value="0" <?=($reminder=='0')?'selected':'';?>>All</option>
 				<option value="8" <?=($reminder=='8')?'selected':'';?>>🔴 Recent/Urgent</option>

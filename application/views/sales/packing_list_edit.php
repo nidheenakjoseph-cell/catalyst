@@ -1,4 +1,12 @@
-<div class="card-body">
+<?php $this->load->view('sales/partials/sales_form_styles'); ?>
+<div class="card shadow-sm border-0">
+	<div class="card-header bg-light">
+		<h5 class="mb-0">
+			<i class="fa fa-archive text-primary me-2"></i>
+			Edit Packing List
+		</h5>
+	</div>
+	<div class="card-body">
 	<?php foreach($records1 as $row) { ?>
 	<form onsubmit="return check_selected_age();" id="main" method="post" action="<?php echo base_url().'index.php/'; ?>Sales/update_packing_list_data" autocomplete="off" enctype="multipart/form-data">
 		<div class="form-group row">

@@ -249,6 +249,38 @@ else
 				</thead>
 			</table>	
 					</div>
+
+					<?php
+					$quot_sigs = function_exists('get_digital_signatures') ? get_digital_signatures('quotation') : array();
+					if (!empty($quot_sigs)) { ?>
+						<div style="width: 100%; margin-top: 15px; float: left; page-break-inside: avoid;">
+							<table border="0" width="100%" cellpadding="0" cellspacing="0">
+								<tr>
+									<td align="right">
+										<div style="display: flex; justify-content: flex-end; gap: 30px;">
+											<?php foreach ($quot_sigs as $sig) {
+												$sig_binary = base64_decode(str_replace(" ", "+", $sig->signature_image));
+											?>
+												<div style="text-align: center; display: inline-block; margin-left: 20px;">
+													<?php if (!empty($sig_binary)) { ?>
+														<div style="margin-bottom: 5px;">
+															<img src="data:image/png;base64,<?php echo base64_encode($sig_binary); ?>" style="max-height: 60px; max-width: 150px; object-fit: contain;">
+														</div>
+													<?php } ?>
+													<div style="font-weight: bold; border-top: 1px dashed #666; padding-top: 4px; font-size: 11px;">
+														<?php echo htmlspecialchars($sig->person_name); ?>
+													</div>
+													<div style="font-size: 10px; color: #555;">
+														<?php echo htmlspecialchars($sig->designation); ?>
+													</div>
+												</div>
+											<?php } ?>
+										</div>
+									</td>
+								</tr>
+							</table>
+						</div>
+					<?php } ?>
 				
 			</main> 
 			

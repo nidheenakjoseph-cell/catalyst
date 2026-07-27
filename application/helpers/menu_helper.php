@@ -123,7 +123,15 @@ function get_item_status_menu($user_id,$menu_id) //used in user access
 		 return $query->result();
 	}
 
-	
+	if (!function_exists('get_digital_signatures')) {
+		function get_digital_signatures($doc_type) {
+			$CI =& get_instance();
+			$CI->load->model('Setup_model');
+			return $CI->Setup_model->get_company_digital_signatures_by_type($doc_type);
+		}
+	}
+
+	 
 	function get_account_id($id)
 	{
         $CI =& get_instance();

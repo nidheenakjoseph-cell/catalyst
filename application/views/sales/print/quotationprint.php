@@ -235,7 +235,7 @@ footer{
 					<td colspan='2' height='300px'></td>
 				</tr>
 				<tr>	
-					<td colspan='2' height='100px' style="padding-left:40px;"><b>Thanks & Regards</b></td>
+					<td colspan='2' height='50px' style="padding-left:40px;"><b>Thanks & Regards</b></td>
 				</tr>
 				<tr>	
 					<td colspan='2' style="padding-left:40px;"><b><?php echo $sales_person;?></b></td>
@@ -243,6 +243,33 @@ footer{
 				<tr>	
 					<td colspan='2' style="padding-left:40px;"><b>Manager</b></td>
 				</tr>
+				<?php
+				$quot_sigs = function_exists('get_digital_signatures') ? get_digital_signatures('quotation') : array();
+				if (!empty($quot_sigs)) { ?>
+					<tr>
+						<td colspan="2" style="padding-left: 40px; padding-top: 15px;">
+							<div style="display: flex; gap: 30px;">
+								<?php foreach ($quot_sigs as $sig) {
+									$sig_binary = base64_decode(str_replace(" ", "+", $sig->signature_image));
+								?>
+									<div style="text-align: center; display: inline-block;">
+										<?php if (!empty($sig_binary)) { ?>
+											<div style="margin-bottom: 5px;">
+												<img src="data:image/png;base64,<?php echo base64_encode($sig_binary); ?>" style="max-height: 60px; max-width: 150px; object-fit: contain;">
+											</div>
+										<?php } ?>
+										<div style="font-weight: bold; border-top: 1px dashed #666; padding-top: 4px; font-size: 11px;">
+											<?php echo htmlspecialchars($sig->person_name); ?>
+										</div>
+										<div style="font-size: 10px; color: #555;">
+											<?php echo htmlspecialchars($sig->designation); ?>
+										</div>
+									</div>
+								<?php } ?>
+							</div>
+						</td>
+					</tr>
+				<?php } ?>
 			</table>
 			
 			<table border=0 width=100% style="padding-top:310px;">

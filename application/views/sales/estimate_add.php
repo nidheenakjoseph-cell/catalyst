@@ -1,4 +1,12 @@
-<div class="card-body">
+<?php $this->load->view('sales/partials/sales_form_styles'); ?>
+<div class="card shadow-sm border-0">
+	<div class="card-header bg-light">
+		<h5 class="mb-0">
+			<i class="fa fa-bar-chart text-primary me-2"></i>
+			New Sales Estimation
+		</h5>
+	</div>
+	<div class="card-body">
 	<form id="main" method="post" action="<?php echo base_url().'index.php/'; ?>Sales/add_estimation_data" autocomplete="off" >
 		<div class="form-group row">
 	  		<label class="col-xs-12 col-sm-2 col-md-3 col-lg-2 col-form-label">Select Enquiry <span style="color: red;"> * </span></label>

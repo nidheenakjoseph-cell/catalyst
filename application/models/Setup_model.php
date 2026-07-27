@@ -19,6 +19,56 @@
 	    $query = $this->db->query("select * from company_stamp_image ");
 	    return $query->result();
         }
+
+	public function ensure_digital_signatures_table() {
+		$sql = "CREATE TABLE IF NOT EXISTS `company_digital_signatures` (
+			`sig_id` INT AUTO_INCREMENT PRIMARY KEY,
+			`company_id` INT DEFAULT 1,
+			`person_name` VARCHAR(255) NOT NULL,
+			`designation` VARCHAR(255) NOT NULL,
+			`signature_image` LONGTEXT NOT NULL,
+			`show_in_warranty` TINYINT(1) DEFAULT 0,
+			`show_in_quotation` TINYINT(1) DEFAULT 0,
+			`show_in_invoice` TINYINT(1) DEFAULT 0,
+			`created_date` DATETIME DEFAULT CURRENT_TIMESTAMP
+		) ENGINE=InnoDB DEFAULT CHARSET=utf8;";
+		$this->db->query($sql);
+	}
+
+	function get_company_digital_signatures() {
+		$this->ensure_digital_signatures_table();
+		$query = $this->db->query("select * from company_digital_signatures order by sig_id asc");
+		return $query->result();
+	}
+
+	function get_company_digital_signatures_by_type($doc_type) {
+		$this->ensure_digital_signatures_table();
+		$column = 'show_in_warranty';
+		if ($doc_type === 'quotation') {
+			$column = 'show_in_quotation';
+		} else if ($doc_type === 'invoice') {
+			$column = 'show_in_invoice';
+		}
+
+		$this->db->from('company_digital_signatures');
+		$this->db->order_by('sig_id', 'asc');
+
+		$has_column = $this->db->query("SHOW COLUMNS FROM company_digital_signatures LIKE '$column'")->num_rows() > 0;
+		if ($has_column) {
+			$this->db->where($column, 1);
+		}
+
+		$query = $this->db->get();
+		$result = $query->result();
+
+		if (empty($result)) {
+			$this->db->from('company_digital_signatures');
+			$this->db->order_by('sig_id', 'asc');
+			$result = $this->db->get()->result();
+		}
+
+		return $result;
+	}
         
   	function update_company_record_by_id()
   	{
@@ -92,6 +142,60 @@
 			}
 	        }
 	        
+		$this->ensure_digital_signatures_table();
+
+		// Handle Existing Digital Signatures Update
+		if(isset($_POST['sig_id']))
+		{
+			for ($i = 0; $i < count($_POST['sig_id']); $i++)
+			{
+				$sig_id = $_POST['sig_id'][$i];
+				$data = array(
+					'person_name' => $_POST['sig_person_name_old'][$i],
+					'designation' => $_POST['sig_designation_old'][$i],
+					'show_in_warranty' => isset($_POST['sig_show_warranty_old'][$sig_id]) ? 1 : 0,
+					'show_in_quotation' => isset($_POST['sig_show_quotation_old'][$sig_id]) ? 1 : 0,
+					'show_in_invoice' => isset($_POST['sig_show_invoice_old'][$sig_id]) ? 1 : 0,
+				);
+
+				if(isset($_FILES['sig_image_old']['tmp_name'][$i]) && $_FILES['sig_image_old']['tmp_name'][$i] != '')
+				{
+					$sig_img = base64_encode(file_get_contents($_FILES['sig_image_old']['tmp_name'][$i]));
+					$data['signature_image'] = $sig_img;
+				}
+
+				$this->db->where('sig_id', $sig_id);
+				$this->db->update('company_digital_signatures', $data);
+			}
+		}
+
+		// Handle New Digital Signatures Insert
+		if(isset($_POST['sig_person_name']))
+		{
+			for ($i = 0; $i < count($_POST['sig_person_name']); $i++)
+			{
+				if($_POST['sig_person_name'][$i] != '')
+				{
+					$sig_img = '';
+					if(isset($_FILES['sig_image']['tmp_name'][$i]) && $_FILES['sig_image']['tmp_name'][$i] != '')
+					{
+						$sig_img = base64_encode(file_get_contents($_FILES['sig_image']['tmp_name'][$i]));
+					}
+
+					$data = array(
+						'company_id' => 1,
+						'person_name' => $_POST['sig_person_name'][$i],
+						'designation' => $_POST['sig_designation'][$i],
+						'signature_image' => $sig_img,
+						'show_in_warranty' => isset($_POST['sig_show_warranty'][$i]) ? 1 : 0,
+						'show_in_quotation' => isset($_POST['sig_show_quotation'][$i]) ? 1 : 0,
+						'show_in_invoice' => isset($_POST['sig_show_invoice'][$i]) ? 1 : 0,
+						'created_date' => date('Y-m-d H:i:s')
+					);
+					$this->db->insert('company_digital_signatures', $data);
+				}
+			}
+		}
 	                
 		$insert_id=$this->db->insert_id();
 		$uid = $this->session->userdata('user_id');

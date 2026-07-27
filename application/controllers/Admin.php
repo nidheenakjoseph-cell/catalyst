@@ -61,6 +61,7 @@ class Admin extends CI_Controller {
 	    	$data['company_details']=$this->Setup_model->get_company_master_list();
 	    	$data['bank_details']=$this->Setup_model->get_company_bank_list();
 	    	$data['stamp_details']=$this->Setup_model->get_company_stamp_list();
+	    	$data['digital_signatures']=$this->Setup_model->get_company_digital_signatures();
 
 	    	$data['main_content']='setup/company.php';
 	    	$this->load->view('includes/template.php',$data);
@@ -422,7 +423,7 @@ function dbbackup()
 		$this->load->model('Setup_model');
 		$data['records']=$this->Setup_model->get_enquirytype_list();
 
-		$data['main_content']='Setup/view_enquirytype_list.php';
+		$data['main_content']='setup/view_enquirytype_list.php';
 		$this->load->view('includes/template.php',$data);
 	}
 	function edit_enquirytype()
@@ -433,7 +434,7 @@ function dbbackup()
 		$this->load->model('Setup_model');
 		$data['records']=$this->Setup_model->get_enquirytype_by_id($id);
 
-		$data['main_content']='Setup/edit_enquirytype.php';
+		$data['main_content']='setup/edit_enquirytype.php';
 		$this->load->view('includes/template.php',$data);
 	}
 
@@ -472,7 +473,7 @@ function dbbackup()
 		$this->load->model('Setup_model');
 		$data['records']=$this->Setup_model->get_payment_terms_list();
 
-		$data['main_content']='Setup/view_paymentterms_list.php';
+		$data['main_content']='setup/view_paymentterms_list.php';
 		$this->load->view('includes/template.php',$data);
 	}
 	function edit_paymentterms()
@@ -483,7 +484,7 @@ function dbbackup()
 		$this->load->model('Setup_model');
 		$data['records']=$this->Setup_model->get_payment_terms_by_id($id);
 
-		$data['main_content']='Setup/edit_payment_terms.php';
+		$data['main_content']='setup/edit_payment_terms.php';
 		$this->load->view('includes/template.php',$data);
 	}
 
@@ -521,7 +522,7 @@ function dbbackup()
 		$this->load->model('Setup_model');
 		$data['records']=$this->Setup_model->get_subcategory_list();
 
-		$data['main_content']='Setup/view_subcategory_list.php';
+		$data['main_content']='setup/view_subcategory_list.php';
 		$this->load->view('includes/template.php',$data);
 	}
 	function edit_subcategory()
@@ -532,7 +533,7 @@ function dbbackup()
 		$this->load->model('Setup_model');
 		$data['records']=$this->Setup_model->get_subcategory_by_id($id);
 
-		$data['main_content']='Setup/edit_subcategory.php';
+		$data['main_content']='setup/edit_subcategory.php';
 		$this->load->view('includes/template.php',$data);
 	}
 

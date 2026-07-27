@@ -1271,7 +1271,7 @@ function add_estimation()
 	// 		$this->session->set_flashdata('success', 'Data Saved Successfully..');
 	// 		redirect('Sales/view_SAT_list');
 	// 	}
-	// }
+	// } 
 	function print_warranty()
 	{
 	    $data['title']='Warranty Certificate';

@@ -1,4 +1,12 @@
-<div class="card-body">
+<?php $this->load->view('sales/partials/sales_form_styles'); ?>
+<div class="card shadow-sm border-0">
+	<div class="card-header bg-light">
+		<h5 class="mb-0">
+			<i class="fa fa-folder-open text-primary me-2"></i>
+			Quotation Documents
+		</h5>
+	</div>
+	<div class="card-body">
 		<?php foreach($records1 as $row) { ?>	
 		<div class="form-group row">
 		    <label class="col-xs-12 col-sm-3 col-md-2 col-lg-2 col-form-label">Quotation date</label>

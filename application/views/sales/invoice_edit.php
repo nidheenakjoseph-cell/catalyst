@@ -1,5 +1,13 @@
 <?php $this->load->helper('stock_helper.php');?>
-<div class="card-body">
+<?php $this->load->view('sales/partials/sales_form_styles'); ?>
+<div class="card shadow-sm border-0">
+	<div class="card-header bg-light">
+		<h5 class="mb-0">
+			<i class="fa fa-pencil text-primary me-2"></i>
+			Edit Sales Invoice
+		</h5>
+	</div>
+	<div class="card-body">
 <?php foreach($records1 as $row) { ?>	
 	<form id="main" method="post" action="<?php echo base_url().'index.php/'; ?>Sales/update_invoice_data" autocomplete="off" enctype="multipart/form-data">
 		<div class="form-group row">

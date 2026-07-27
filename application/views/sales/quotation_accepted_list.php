@@ -1,88 +1,75 @@
-<div class="card-body">
-		<div class="dt-responsive table-responsive">
-			<table id="datatable" class="table" data-toggle="data-table">
-                                        <thead>
-                                            <tr>
-							<th>Sno</th>
-							<th>Quotation</th>
-							<th>Revision</th>
-							<th>Customer</th>
-							<th>Client PO</th>
-							<th>Approved By</th>
-							<th>Action</th>
-						</tr>
-					</thead>
-
-					<tbody style="font-size:12px; font-weight:700px;">
-					<?php $i=1; foreach($records as $row) :?>
-						<tr <?php if($row->status==1){ echo "class='bg-soft-danger'"; } else { if($row->approval==1) echo "class='bg-soft-success'"; else echo "class='bg-soft-danger'"; }?>>
-							<td><?php echo $i;$i++;?></td>
-							<td>
-								<?php echo $row->quotation_code;?><br>
-								<?php echo date('d-M-Y',strtotime($row->quotation_date));?><br>
-								<?php if($row->status==1){ echo "<b>Order Cancelled</b>"; }?>
-							</td>
-							<td><?php echo 'R'.$row->revision;?></td>
-							<td ><?php echo $row->cust_name;?></td>
-							<td>
-								<?php // echo $row->po_number;?><br>
-								<a target='blank' href="<?php echo base_url().'index.php/Sales/view_quotation_files/'.$row->quote_id?>">View/Uploded Files</a>
-							</td>
-							<td><?php echo date('d-M-Y',strtotime($row->approval_date));?></td>
-							
-							<td>
-							<?php if($row->approval==1 && $row->invoice_id==0) { ?>
-							<a href="<?php echo base_url().'index.php/Sales/edit_quotation/'.$row->quote_id.'/'.$row->revision.'/1/'.$row->enq_type.'/';?>" title="Edit" class="btn btn-sm btn-primary m-b-6">Unlock & Edit</a>
-							<a href="javascript:confirmcancel(<?php echo $row->quote_id;?>)" title="Delete" class='delete' id='delete'><?php echo $this->session->userdata('delete_icon');?></a>
-							
-							<?php } else if($row->approval==2) {?>
-								<a href="<?php echo base_url().'index.php/Sales/edit_quotation/'.$row->quote_id.'/'.$row->revision.'/1/'.$row->enq_type.'/';?>" title="Edit" class="btn btn-sm btn-primary m-b-3">Accept</a>
-							<?php } ?><br>
-							
-							<a target='_blank' href="<?php echo base_url().'index.php/Sales/print_quotation/'.$row->quote_id.'/'.$row->revision.'/'.$row->enq_type.'/';?>" title="print quotation">Print</a>
-							</td>
-						</tr>
-					<?php endforeach; ?>
-					</tbody>
-
-				</table>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+<?php $this->load->view('sales/partials/sales_list_styles'); ?>
+<div class="card shadow-sm border-0">
+    <div class="card-header enquiry-header d-flex justify-content-between align-items-center">
+        <h4 class="mb-0"><i class="fa fa-check-circle me-2"></i> Approved Quotation List</h4>
+        <span class="badge bg-light text-primary"><?php echo count($records); ?> Quotations</span>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table id="datatable" class="table table-bordered table-hover table-striped align-middle" data-toggle="data-table">
+                <thead>
+                    <tr>
+                        <th width="60">#</th>
+                        <th>Quotation</th>
+                        <th>Rev</th>
+                        <th>Customer</th>
+                        <th>Client PO</th>
+                        <th>Approved By</th>
+                        <th width="160" class="text-center">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                <?php $i=1; foreach($records as $row) :?>
+                    <tr class="<?php if($row->status==1){ echo 'table-danger'; } else if($row->approval==1){ echo 'table-success'; } else { echo 'table-warning'; } ?>">
+                        <td><?php echo $i++; ?></td>
+                        <td>
+                            <strong><?php echo $row->quotation_code; ?></strong><br>
+                            <span class="text-muted small"><?php echo date('d-M-Y',strtotime($row->quotation_date)); ?></span>
+                            <?php if($row->status==1){ echo '<br><span class="badge bg-danger badge-type">Order Cancelled</span>'; } ?>
+                        </td>
+                        <td class="text-center"><?php echo 'R'.$row->revision; ?></td>
+                        <td><?php echo htmlspecialchars($row->cust_name); ?></td>
+                        <td>
+                            <a target="_blank" class="action-link" href="<?php echo base_url().'index.php/Sales/view_quotation_files/'.$row->quote_id?>">View / Upload Files</a>
+                        </td>
+                        <td><?php echo date('d-M-Y',strtotime($row->approval_date)); ?></td>
+                        <td class="text-center">
+                            <?php if($row->approval==1 && $row->invoice_id==0) { ?>
+                            <a href="<?php echo base_url().'index.php/Sales/edit_quotation/'.$row->quote_id.'/'.$row->revision.'/1/'.$row->enq_type.'/';?>" class="btn btn-sm btn-primary mb-1">Unlock & Edit</a>
+                            <a href="javascript:confirmcancel(<?php echo $row->quote_id;?>)" class="action-btn delete" title="Cancel"><i class="fa fa-ban"></i></a>
+                            <?php } else if($row->approval==2) { ?>
+                            <a href="<?php echo base_url().'index.php/Sales/edit_quotation/'.$row->quote_id.'/'.$row->revision.'/1/'.$row->enq_type.'/';?>" class="btn btn-sm btn-success">Accept</a>
+                            <?php } ?>
+                            <a target="_blank" href="<?php echo base_url().'index.php/Sales/print_quotation/'.$row->quote_id.'/'.$row->revision.'/'.$row->enq_type.'/';?>" class="action-btn print" title="Print"><i class="fa fa-print"></i></a>
+                        </td>
+                    </tr>
+                <?php endforeach; ?>
+                </tbody>
+            </table>
         </div>
-        <!-- Static Table End -->
-        
-        
-        
-<script>
+    </div>
+</div>
 
+<script>
 function confirmcancel(id)
-{   
-	var r= confirm("Are you sure you want to Cancel Record?");
-	if(r == true) 
-        {
-      		$.ajax({
-     		url: "<?php echo base_url()?>index.php/Ajax/cancel_record",
-     		type: "POST",
-     		data: {table1:'sales_quotation_master', column:'status', value:'1', key_name1:'quote_id', post_id1:id} ,
-     		success: function(msg) {
-     			if(msg==1) 
-     			{     	
-			         alert("Record Cancel"); 				
-        			 window.location.href="<?php echo $_SERVER['PHP_SELF']?>";   		                    		  
-			}
-		        else {
-			      	alert("Can't Cancel record. Data already exist!!!");
-		       }
-		    },
-		});
-      		return true;
-      	}
-        else
-        	return false;
-	    	
+{
+    if(!confirm("Are you sure you want to cancel this quotation?")) return;
+
+    $.ajax({
+        url: "<?php echo base_url()?>index.php/Ajax/cancel_record",
+        type: "POST",
+        data: { table1:'sales_quotation_master', column:'status', value:'1', key_name1:'quote_id', post_id1:id },
+        success: function(msg) {
+            if(msg==1) {
+                alert("Quotation cancelled successfully.");
+                location.reload();
+            } else {
+                alert("Cannot cancel. Data already exists for this quotation.");
+            }
+        },
+        error: function() {
+            alert("Something went wrong.");
+        }
+    });
 }
 </script>

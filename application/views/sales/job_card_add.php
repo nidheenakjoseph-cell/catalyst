@@ -1,4 +1,12 @@
-<div class="card-body">
+<?php $this->load->view('sales/partials/sales_form_styles'); ?>
+<div class="card shadow-sm border-0">
+	<div class="card-header bg-light">
+		<h5 class="mb-0">
+			<i class="fa fa-id-card text-primary me-2"></i>
+			New Job Card
+		</h5>
+	</div>
+	<div class="card-body">
 <form id="main" method="post" action="<?php echo base_url().'index.php/'; ?>Sales/add_job_card_records" id="addform" autocomplete="off" enctype="multipart/form-data" onSubmit="formsubmit();">
 	<div class="form-group row">		 
 		<label class="col-xs-12 col-sm-2 col-md-2 col-lg-2 col-form-label">Select Quotation<span style="color: red;"> * </span></label>

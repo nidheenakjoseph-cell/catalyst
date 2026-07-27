@@ -47,9 +47,9 @@
                     placeholder="e.g. Net 30 Days"
                     required>
 
-                <small class="text-muted">
+                <!-- <small class="text-muted">
                     Enter a payment term that will be available while creating quotations and invoices.
-                </small>
+                </small> -->
 
             </div>
 

@@ -1817,7 +1817,7 @@ class Sales_model extends CI_Model
 	}
 	function get_invoice_list()
 	{
-		$query = $this->db->query("select e.*,  m.quotation_code, quotation_date, c.cust_name from invoice_master  e, customer_master c, enquiry_master i, sales_quotation_master m where e.customer_id=c.customer_id and e.enq_id=i.enquiry_id and e.quote_id=m.quote_id order by invoice_date desc, invoice_code desc");
+		$query = $this->db->query("select e.*, m.quotation_code, m.quotation_date, c.cust_name, cm.currabrev from invoice_master e inner join customer_master c on e.customer_id=c.customer_id inner join enquiry_master i on e.enq_id=i.enquiry_id inner join sales_quotation_master m on e.quote_id=m.quote_id left join currency_master cm on e.currency_id=cm.id order by invoice_date desc, invoice_code desc");
 		return $query->result();
 	}
 	function get_tax_invoice_list()

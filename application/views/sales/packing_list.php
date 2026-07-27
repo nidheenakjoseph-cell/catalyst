@@ -1,70 +1,61 @@
-<div class="card-body">
-		<div class="dt-responsive table-responsive">
-			<table id="datatable" class="table table-striped" data-toggle="data-table">
-                                        <thead>
-                                            <tr>
-							<th>Sr.no</th>
-							<th>Quotation Code</th>
-							<th>Inspection Date</th>
-							<th>Customer</th>
-							<th>Action</th>
-						</tr>
-					</thead>
-
-					<tbody>
-					<?php $i=1; foreach($records as $row) :?>
-						<tr>
-							<td><?php echo $i;$i++;?></td>
-							<td><?php echo $row->quotation_code;?></td>
-							<td><?php echo date('d-M-Y',strtotime($row->inspection_date));?></td>
-							<td><?php echo $row->cust_name;?></td>
-							<td>
-							<a target='_blank' href="<?php echo base_url().'index.php/Sales/print_packing_list/'.$row->fat_id;?>" title="print quotation">Print</a>
-							<br>
-							<a href="<?php echo base_url().'index.php/Sales/edit_packing_list/'.$row->fat_id;?>" title="Edit"><?php echo $this->session->userdata('edit_icon');?></a>
-							<a href="javascript:confirmcancel(<?php echo $row->fat_id;?>)" title="Delete" class='delete' id='delete'><?php echo $this->session->userdata('delete_icon');?></a>
-							</td>
-						</tr>
-					<?php endforeach; ?>
-					</tbody>
-
-				</table>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+<?php $this->load->view('sales/partials/sales_list_styles'); ?>
+<div class="card shadow-sm border-0">
+    <div class="card-header enquiry-header d-flex justify-content-between align-items-center">
+        <h4 class="mb-0"><i class="fa fa-cubes me-2"></i> Packing List</h4>
+        <span class="badge bg-light text-primary"><?php echo count($records); ?> Records</span>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table id="datatable" class="table table-bordered table-hover table-striped align-middle" data-toggle="data-table">
+                <thead>
+                    <tr>
+                        <th width="60">#</th>
+                        <th>Quotation</th>
+                        <th>Inspection Date</th>
+                        <th>Customer</th>
+                        <th width="130" class="text-center">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                <?php $i=1; foreach($records as $row) :?>
+                    <tr>
+                        <td><?php echo $i++; ?></td>
+                        <td><strong><?php echo $row->quotation_code; ?></strong></td>
+                        <td><?php echo date('d-M-Y',strtotime($row->inspection_date)); ?></td>
+                        <td><?php echo htmlspecialchars($row->cust_name); ?></td>
+                        <td class="text-center">
+                            <a target="_blank" href="<?php echo base_url().'index.php/Sales/print_packing_list/'.$row->fat_id;?>" class="action-btn print" title="Print"><i class="fa fa-print"></i></a>
+                            <a href="<?php echo base_url().'index.php/Sales/edit_packing_list/'.$row->fat_id;?>" class="action-btn edit" title="Edit"><i class="fa fa-pencil"></i></a>
+                            <a href="javascript:confirmcancel(<?php echo $row->fat_id;?>)" class="action-btn delete" title="Delete"><i class="fa fa-trash"></i></a>
+                        </td>
+                    </tr>
+                <?php endforeach; ?>
+                </tbody>
+            </table>
         </div>
-        <!-- Static Table End -->
-        
-        
-        
+    </div>
+</div>
+
 <script>
 function confirmcancel(id)
-{   
-	var r= confirm("Are you sure you want to Delete Record?");
-	if(r == true) 
-        {
-      		$.ajax({
-     		url: "<?php echo base_url()?>index.php/Sales/delete_pl_record",
-     		type: "POST",
-     		data: {pl_id:id} ,
-     		success: function(msg) {
-     			if(msg==1) 
-     			{     	
-			         alert("Record deleted"); 				
-        			 window.location.href="<?php echo $_SERVER['PHP_SELF']?>";   		                    		  
-			}
-		        else {
-			      	alert("Can't Delete record. Data already exist!!!");
-		       }
-		    },
-		});
-      		return true;
-      	}
-        else
-        	return false;
-	    	
+{
+    if(!confirm("Are you sure you want to delete this packing list?")) return;
+
+    $.ajax({
+        url: "<?php echo base_url()?>index.php/Sales/delete_pl_record",
+        type: "POST",
+        data: { pl_id: id },
+        success: function(msg) {
+            if(msg==1) {
+                alert("Record deleted successfully.");
+                location.reload();
+            } else {
+                alert("Cannot delete. Data already exists for this record.");
+            }
+        },
+        error: function() {
+            alert("Something went wrong.");
+        }
+    });
 }
 </script>
